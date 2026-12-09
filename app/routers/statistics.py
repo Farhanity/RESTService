@@ -1,15 +1,30 @@
-from fastapi import APIRouter
-from pydantic import BaseModel
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, Field
+import numpy as np
 
 router = APIRouter(tags=['Statistics'])
 
-class Person(BaseModel):
-    name: str
-    age: int
+class Dataset(BaseModel):
+    data: list[float] = Field(min_length=1, max_length=100)
 
-@router.post('/person')
-def print_person(person: Person):
+class StatisticsResponse(BaseModel):
+    minimum: float
+    maximum: float
+    median: float
+    mean: float
+    std: float = Field(ge=0)
+
+@router.post('/calculate/statistics', response_model=StatisticsResponse)
+def calculate_statistics(dataset: Dataset):
+    data = dataset.data
+    if np.nan in data or np.inf in data:
+        raise HTTPException(status_code=400, detail='Incompatible values')
+    
     return {
-        'message': f'Hello, {person.name}',
-        'age': f'Your age is {person.age}'
+        'minimum': np.min(data),
+        'maximum': np.max(data),
+        'median': np.median(data),
+        'mean': np.mean(data),
+        'std': np.std(data)
     }
+
