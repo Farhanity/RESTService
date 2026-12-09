@@ -1,11 +1,15 @@
-from fastapi import FastAPI
+from fastapi import APIRouter
+from pydantic import BaseModel
 
-app = FastAPI()
+router = APIRouter(tags=['Statistics'])
 
-@app.get('/hello')
-def hello():
-    return {'message': 'hello world!'}
+class Person(BaseModel):
+    name: str
+    age: int
 
-@app.get('/user/{user_id}')
-def get_user(user_id: int):
-    return {'message': f'hello, {user_id}'}
+@router.post('/person')
+def print_person(person: Person):
+    return {
+        'message': f'Hello, {person.name}',
+        'age': f'Your age is {person.age}'
+    }
