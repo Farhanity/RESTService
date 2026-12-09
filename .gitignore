@@ -2,3 +2,4 @@
 .venv/
 *.pyc/
 .vsocde/
+__pycache__/
