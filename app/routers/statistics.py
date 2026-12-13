@@ -1,11 +1,14 @@
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, FiniteFloat
+from typing import Annotated
 import numpy as np
 
 router = APIRouter(tags=['Statistics'])
 
+Number = Annotated[FiniteFloat, Field(ge=-1e100, le=1e100)]
+
 class Dataset(BaseModel):
-    data: list[float] = Field(min_length=1, max_length=100)
+    data: list[Number] = Field(min_length=1, max_length=100)
 
 class StatisticsResponse(BaseModel):
     minimum: float
