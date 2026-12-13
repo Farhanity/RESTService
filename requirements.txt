@@ -4,3 +4,4 @@ pydantic
 numpy
 pytest
 httpx2
+typing
