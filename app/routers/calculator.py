@@ -1,7 +1,8 @@
+from math import isfinite
+from typing import Literal
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, FiniteFloat
-from typing import Literal
-from math import isfinite
 
 
 class CalculatorRequest(BaseModel):
@@ -45,11 +46,11 @@ def calculator(request: CalculatorRequest):
     elif operation == "power":
         try:
             result = a ** b
-        except (ZeroDivisionError, OverflowError):
+        except (ZeroDivisionError, OverflowError) as err:
             raise HTTPException(
                 status_code=400,
                 detail="Invalid power operation"
-            )
+            ) from err
         if isinstance(result, complex):
             raise HTTPException(
                 status_code=400,

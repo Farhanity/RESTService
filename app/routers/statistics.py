@@ -1,7 +1,8 @@
+from typing import Annotated
+
+import numpy as np
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, FiniteFloat
-from typing import Annotated
-import numpy as np
 
 router = APIRouter(tags=['Statistics'])
 
@@ -20,8 +21,11 @@ class StatisticsResponse(BaseModel):
 @router.post('/calculate/statistics', response_model=StatisticsResponse)
 def calculate_statistics(dataset: Dataset):
     data = dataset.data
-    if np.nan in data or np.inf in data:
-        raise HTTPException(status_code=400, detail='Incompatible values')
+    if not np.isfinite(data).all():
+        raise HTTPException(
+            status_code=400,
+            detail="Incompatible values"
+        )
     
     return {
         'minimum': np.min(data),
@@ -30,4 +34,3 @@ def calculate_statistics(dataset: Dataset):
         'mean': np.mean(data),
         'std': np.std(data)
     }
-

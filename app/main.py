@@ -1,5 +1,6 @@
 from fastapi import FastAPI
-from app.routers import calculator, statistics, healthcheck
+
+from app.routers import calculator, healthcheck, statistics
 
 app = FastAPI(title="MathService")
 
