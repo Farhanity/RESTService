@@ -11,7 +11,7 @@ def client():
 
 @pytest.mark.parametrize(
         "a, b, operation, expected", [
-        (1, -3, "add", -2),
+        (1, -3, "add", 100),
         (10, 2, "subtract", 8),
         (5, 6, "multiply", 30),
         (10, 4, "divide", 2.5),
