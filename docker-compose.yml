@@ -1,0 +1,13 @@
+services:
+  mathservice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: mathservice:latest
+    container_name: mathservice
+
+    ports:
+      - "8000:8000"
+
+    restart: unless-stopped
