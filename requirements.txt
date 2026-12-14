@@ -5,3 +5,4 @@ numpy
 pytest
 httpx2
 typing
+ruff==0.17.7
