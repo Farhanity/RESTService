@@ -8,9 +8,7 @@ from pydantic import BaseModel, FiniteFloat
 class CalculatorRequest(BaseModel):
     a: FiniteFloat
     b: FiniteFloat
-    operation: Literal[
-        "add", "subtract", "multiply", "divide", "power"
-        ]
+    operation: Literal["add", "subtract", "multiply", "divide", "power"]
 
 
 class CalculatorResponse(BaseModel):
@@ -37,31 +35,22 @@ def calculator(request: CalculatorRequest):
 
     elif operation == "divide":
         if b == 0:
-            raise HTTPException(
-                status_code=400,
-                detail="Division by zero"
-            )
+            raise HTTPException(status_code=400, detail="Division by zero")
         result = a / b
 
     elif operation == "power":
         try:
-            result = a ** b
+            result = a**b
         except (ZeroDivisionError, OverflowError) as err:
             raise HTTPException(
-                status_code=400,
-                detail="Invalid power operation"
+                status_code=400, detail="Invalid power operation"
             ) from err
         if isinstance(result, complex):
             raise HTTPException(
-                status_code=400,
-                detail="Complex numbers are not supported"
+                status_code=400, detail="Complex numbers are not supported"
             )
 
     if not isfinite(result):
-        raise HTTPException(
-            status_code=400,
-            detail="Result is not finite"
-        )
-    
+        raise HTTPException(status_code=400, detail="Result is not finite")
+
     return {"result": result}
-    
