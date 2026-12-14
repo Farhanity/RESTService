@@ -1,7 +1,8 @@
 from fastapi import APIRouter
 
-router = APIRouter(tags=['Utils'])
+router = APIRouter(tags=["Utils"])
 
-@router.get('/health')
+
+@router.get("/health")
 def check_health():
-    return {'status': 'ok'}
+    return {"status": "ok"}

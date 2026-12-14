@@ -1,3 +1,13 @@
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "PL"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["PLR2004"]
