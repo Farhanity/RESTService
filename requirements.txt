@@ -5,4 +5,5 @@ numpy
 pytest
 httpx2
 typing
+prometheus-fastapi-instrumentator
 ruff==0.17.7
