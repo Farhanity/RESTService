@@ -54,6 +54,10 @@ jobs:
     needs: [testing, linting]
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+      packages: write
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -79,3 +83,20 @@ jobs:
       - name: Remove container
         if: always()
         run: docker rm -f mathservice-test
+
+      - name: Login to GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish Docker image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          docker tag mathservice:sha-${{ github.sha }} ghcr.io/farhanity/mathservice:sha-${{ github.sha }}
+          docker tag mathservice:sha-${{ github.sha }} ghcr.io/farhanity/mathservice:latest
+
+          docker push ghcr.io/farhanity/mathservice:sha-${{ github.sha }}
+          docker push ghcr.io/farhanity/mathservice:latest
