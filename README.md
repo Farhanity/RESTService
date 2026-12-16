@@ -4,7 +4,7 @@ MathService — REST API для выполнения математически�
 
 Основная цель проекта — построение и демонстрация полного DevOps-процесса: от разработки и автоматического тестирования приложения до контейнеризации, развёртывания и мониторинга.
 
-Проект выполнили Михаил Сухарев (m.sukharev@innopolis.university) и Фархат Фахрутдинов (f.fahrutdinov@innopolis.university)
+Проект выполнили Михаил Сухарев (m.sukharev@innopolis.university) и Фархат Фахрутдинов (f.fakhrutdinov@innopolis.university)
 
 ## Технологический стек
 
