@@ -108,6 +108,36 @@ MathService — REST API для выполнения математически�
 
 `{"status": "ok"}`
 
+### Примеры HTTP-запросов
+
+После запуска приложения выполните следующие команды в Bash (например, Git Bash).
+
+Проверка работоспособности:
+
+```bash
+curl -fsS http://localhost:8000/health
+```
+
+Ожидаемый ответ (HTTP 200):
+
+```json
+{"status": "ok"}
+```
+
+Выполнение арифметической операции:
+
+```bash
+curl -fsS -X POST http://localhost:8000/calculator \
+  -H 'Content-Type: application/json' \
+  -d '{"a": 2, "b": 3, "operation": "power"}'
+```
+
+Ожидаемый ответ (HTTP 200):
+
+```json
+{"result": 8.0}
+```
+
 ## Локальный запуск
 
 В виртуальном окружении Python из корневой директории проекта установите зависимости:
