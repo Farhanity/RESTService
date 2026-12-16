@@ -11,7 +11,6 @@ Instrumentator(
 app.include_router(calculator.router)
 app.include_router(statistics.router)
 app.include_router(healthcheck.router)
-
 @app.get("/")
 def entry():
     return {"Greeting": "Hello, World! Welcome to MathService"}
